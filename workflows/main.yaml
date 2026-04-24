@@ -1,0 +1,18 @@
+version: 1
+name: morning-greeter
+steps:
+  - id: data-writer
+    type: skill
+    skill: data-writer
+  - id: weather-fetcher
+    type: native-tool
+    tool: WebFetch
+    depends_on: [data-writer]
+  - id: greeting-composer
+    type: skill
+    skill: greeting-composer
+    depends_on: [weather-fetcher]
+  - id: telegram-sender
+    type: native-tool
+    tool: message
+    depends_on: [greeting-composer]

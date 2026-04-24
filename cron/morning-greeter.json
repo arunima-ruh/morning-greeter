@@ -1,0 +1,16 @@
+{
+  "name": "morning-greeter",
+  "enabled": true,
+  "schedule": {
+    "kind": "cron",
+    "expr": "Cron: 30 1 * * * (UTC = 7:00 AM Asia/Kolkata)",
+    "tz": "UTC"
+  },
+  "sessionTarget": "isolated",
+  "wakeMode": "now",
+  "payload": {
+    "kind": "agentTurn",
+    "message": "Run the morning-greeter workflow",
+    "timeoutSeconds": 600
+  }
+}

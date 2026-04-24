@@ -1,0 +1,53 @@
+version: "1.0"
+agent_id: "morning-greeter"
+
+tables:
+  result_weather_deliveries:
+    description: "One row per day — tracks each morning greeting sent, weather data fetched, and delivery status"
+    writable: true
+    write_mode: upsert
+    columns:
+      id:
+        type: uuid
+        primary_key: true
+        auto_generate: true
+      run_id:
+        type: uuid
+        required: true
+        description: "Reference to the agent run"
+      date_key:
+        type: string
+        required: true
+        max_length: 10
+        description: "Date the greeting was sent (YYYY-MM-DD)"
+      location:
+        type: string
+        required: true
+        max_length: 100
+        description: "City/location the weather was fetched for"
+      temperature_c:
+        type: float
+        required: false
+        description: "Temperature in Celsius at time of fetch"
+      conditions:
+        type: string
+        required: false
+        max_length: 100
+        description: "Weather conditions summary (e.g. Partly Cloudy)"
+      message_sent:
+        type: text
+        required: false
+        description: "Full greeting message text that was sent to Telegram"
+      delivered:
+        type: boolean
+        required: true
+        description: "Whether the Telegram message was sent successfully"
+      computed_at:
+        type: datetime
+        required: false
+        auto_generate: true
+    conflict_columns:
+      - date_key
+    indexes:
+      - columns: [date_key]
+        name: idx_result_weather_deliveries_date_key

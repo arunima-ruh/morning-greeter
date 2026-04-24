@@ -1,0 +1,39 @@
+{
+  "name": "morning-greeter",
+  "version": "1.0.0",
+  "description": "Daily morning weather greeting for Mumbai delivered to Telegram at 7:00 AM IST",
+  "agent_metadata": {
+    "agent_name": "morning-greeter",
+    "agent_id": "morning-greeter",
+    "avatar": "\ud83c\udf24\ufe0f",
+    "tone": "Warm, friendly, and concise",
+    "domain": "Personal Productivity & Lifestyle",
+    "primary_users": "Individual user",
+    "automation_type": "scheduled_notification",
+    "schedule_description": "Daily at 7:00 AM IST (Asia/Kolkata)",
+    "cron_expression": "Cron: 30 1 * * * (UTC = 7:00 AM Asia/Kolkata)"
+  },
+  "skills": [
+    "data-writer",
+    "result-query",
+    "github-action",
+    "greeting-composer"
+  ],
+  "workflows": {
+    "main": "workflows/main.yaml"
+  },
+  "cron": {
+    "morning-greeter": "cron/morning-greeter.json"
+  },
+  "env": {
+    "required": [
+      "PG_CONNECTION_STRING",
+      "ORG_ID",
+      "AGENT_ID",
+      "TELEGRAM_CHAT_ID",
+      "GITHUB_TOKEN",
+      "GITHUB_OWNER",
+      "AGENT_REPO_NAME"
+    ]
+  }
+}
